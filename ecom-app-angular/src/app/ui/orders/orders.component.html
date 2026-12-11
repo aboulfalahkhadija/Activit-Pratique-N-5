@@ -1,0 +1,31 @@
+<div class="p-3">
+  <div class="card">
+    <div class="card-header">Orders</div>
+    <div class="card-body">
+      <table class="table table-bordered table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>State</th>
+            <th>Products Count</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let o of orders">
+            <td>{{ o.id }}</td>
+            <td>{{ o.date }}</td>
+            <td>{{ o.state }}</td>
+            <td>{{ o.productItems?.length }}</td>
+            <td>
+              <button (click)="getOrderDetails(o)" class="btn btn-sm btn-success">
+                Order Details
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
